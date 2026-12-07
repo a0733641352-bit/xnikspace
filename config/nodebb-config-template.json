@@ -1,0 +1,15 @@
+{
+  "_comment": "העתק קובץ זה ל-nodebb/config.json ומלא את הפרטים",
+  "url": "https://YOUR-APP.onrender.com",
+  "secret": "REPLACE_WITH_RANDOM_32_CHAR_STRING",
+  "database": "mongo",
+  "mongo": {
+    "uri": "REPLACE_WITH_MONGODB_ATLAS_URI"
+  },
+  "port": 4567,
+  "bcrypt_rounds": 12,
+  "socket.io": {
+    "transports": ["polling", "websocket"],
+    "origins": ["*:*"]
+  }
+}

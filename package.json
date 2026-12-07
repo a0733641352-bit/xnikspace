@@ -1,0 +1,15 @@
+{
+  "name": "haforum",
+  "version": "1.0.0",
+  "description": "פורום קהילתי עברי מבוסס NodeBB",
+  "private": true,
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "deploy": "bash scripts/deploy.sh",
+    "backup": "bash scripts/backup.sh",
+    "restore": "bash scripts/restore.sh"
+  },
+  "engines": {
+    "node": ">=18.x"
+  }
+}

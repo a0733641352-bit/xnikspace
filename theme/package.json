@@ -1,0 +1,19 @@
+{
+  "name": "nodebb-theme-haforum",
+  "version": "1.0.0",
+  "description": "ערכת עיצוב יוקרתית לפורום קהילתי עברי – HaForum",
+  "main": "theme.js",
+  "library": "static/lib/theme.js",
+  "nbbpm": {
+    "compatibility": ">=3.0.0"
+  },
+  "keywords": ["nodebb", "theme", "rtl", "hebrew"],
+  "author": "HaForum",
+  "license": "MIT",
+  "scripts": {
+    "build": "lessc less/theme.less static/css/theme.css"
+  },
+  "devDependencies": {
+    "less": "^4.0.0"
+  }
+}

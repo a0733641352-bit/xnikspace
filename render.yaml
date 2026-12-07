@@ -1,0 +1,35 @@
+# ============================================================
+# render.yaml – פריסה אוטומטית ל-Render.com
+# ============================================================
+# הוראות שימוש:
+# 1. העלה את הפרויקט ל-GitHub
+# 2. התחבר ל-render.com
+# 3. בחר "New" > "Blueprint" > חבר את המאגר
+# 4. Render יזהה את הקובץ הזה ויגדיר הכל אוטומטית
+
+services:
+  - type: web
+    name: haforum
+    env: node
+    region: frankfurt    # הקרוב לישראל
+    plan: free           # חינמי! (עם מגבלות)
+    buildCommand: cd nodebb && npm install --omit=dev
+    startCommand: cd nodebb && node app
+    healthCheckPath: /api/config
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false      # תזין ידנית ב-Render dashboard
+      - key: SECRET
+        generateValue: true   # נוצר אוטומטית
+      - key: FORUM_URL
+        sync: false      # תזין את הכתובת של הפורום שלך
+      - key: PORT
+        value: 10000     # Render משתמש ב-10000
+
+    disk:
+      name: haforum-uploads
+      mountPath: /app/nodebb/public/uploads
+      sizeGB: 1          # 1GB – מספיק לתחילה
